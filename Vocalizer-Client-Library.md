@@ -1,11 +1,12 @@
-# Human Cyborg Relations C++ Library
-***
-## Supported Hardware
+# Supported Hardware
 ## Recommendations
+# Interfaces
+## Serial
+## I2C
 ***
-## Command Library
-### Emote Stimulation
-### SD Audio
-### Query Status
-### Override
-### Examples
+# Command Library
+## Emote Stimulation
+## SD Audio
+## Query Status
+## Override
+## Examples
