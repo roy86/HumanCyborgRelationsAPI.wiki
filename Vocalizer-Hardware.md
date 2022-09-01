@@ -1,8 +1,8 @@
-# Vocalizer Hardware
+# Setup
 ## Teensy Hardware
 ## Interface Shield
 ## Wiring Diagram
 ***
-# Vocalizer Setup
+# Programming
 ## Teensy Setup
 ## Teensy SD Configuration
