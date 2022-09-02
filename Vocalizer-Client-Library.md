@@ -81,7 +81,7 @@ HCR.Stimulate(SCARED,EMOTE_MODERATE);
 
 Overload (Electrocution)
 ```obj-c++
-HCR.Stimulate(OVERLOAD);
+HCR.Overload();
 ```
 
 #### GetEmotions()
