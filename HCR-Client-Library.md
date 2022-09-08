@@ -1,8 +1,4 @@
-# Supported Hardware
-## Recommendations
-# Interfaces
-## Serial
-## I2C
+# SD Card Configuration
 ***
 # Command Library
 ### Setup
