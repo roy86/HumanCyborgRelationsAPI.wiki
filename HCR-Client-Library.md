@@ -6,7 +6,7 @@
 #### HCRVocalizer
 Created the HCR Vocalizer API for your device. In this demo we call it "HCR" but use what is best fit.
 
-PARAM Variable | Port
+PARAM | Port
 --- | ---
 CONN_SERIAL0 | Serial
 CONN_SERIAL1 | Serial1
@@ -36,7 +36,7 @@ class Setup() {
 ### Emotion Commands
 These commands can be run in setup or in a loop function. Commands used in the `setup()` are not sent to the HCR Board until the loop is first run.
 
-#### Stimulate(<int/string>,<int>)
+#### Stimulate( {int/string}, {int} )
 Stimulate a response from the HCR AI with either a moderate or strong response.
 
 Emotion Categories to use
