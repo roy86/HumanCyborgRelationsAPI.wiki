@@ -6,3 +6,4 @@
 # Programming
 ## Teensy Setup
 ## Teensy SD Configuration
+## Supported Client Hardware
