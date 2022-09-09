@@ -17,9 +17,11 @@ SM1 | - | Simulate Extreme Mad Response
 SC0 | - | Simulate Mild Scared Response
 SC1 | - | Simulate Extreme Scared Response
 SE | - | Stimulate Overload/Electrocution Response
+--- | --- | ---
 M1 | - | Enable Random Periodical Musing/Mumbling
 M0 | - | Disable Random Periodical Musing/Mumbling
 MT | - | Toggle Random Periodical Musing/Mumbling
+--- | --- | ---
 CA#### | - | Play SD WAV File number 0000-9999 on Channel A
 CB#### | - | Play SD WAV File number 0000-9999 on Channel A
 CA0000C0005 | - | Play Random SD WAV File Number between 0 and 5 on Channel A
