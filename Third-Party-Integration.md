@@ -4,7 +4,7 @@
 
 All commands are wrapped in a container `<...>` and can either be comma seporated or containers can be chained in a single string.
 
-Command | Reponse | Description
+Command | Response | Description
 --- | --- | ---
 SH0 | - | Simulate Mild Happy Response
 SH1 | - | Simulate Extreme Happy Response
@@ -59,5 +59,7 @@ QPA | `<QPV,##>` | Returns the SD file number currently playing on Channel A (-1
 QPB | `<QPV,##>` | Returns the SD file number currently playing on Channel B (-1 if nothing playing)
 QD | `<QD,##,...,##>` | Returns a Data Frame with all the key metrics to syncronise clients to.
 
-## Examples of Serial Commands sent to the HCR R2 Teensy vocaliser
-`<SH1,QT>`
+## Examples
+Serial Commands sent to the HCR R2 Teensy vocaliser
+
+`<SH1,QT>` - Stimulate Happy Response and Get Time of Vocalisation for use in a delay timer
