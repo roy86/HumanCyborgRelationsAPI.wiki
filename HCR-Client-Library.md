@@ -83,14 +83,14 @@ CONN_I2C | I2C
 CONN_I2C2 | I2C2
 
 ### Initilise Examples
-Serial 4 Connection with HCR as Serial Bus ID#: 40
+Serial 4 Connection with HCR as Serial Bus ID#: 40 refreshing status every 125ms
 ```obj-c++
-HCRVocalizer HCR(40,CONN_SERIAL4);
+HCRVocalizer HCR(40,CONN_SERIAL4,125);
 ```
 
-I2C Connection with HCR as bus ID: 0x02
+I2C Connection with HCR as bus ID: 0x02 refreshing status every 500ms
 ```obj-c++
-HCRVocalizer HCR(0x02,CONN_I2C);
+HCRVocalizer HCR(0x02,CONN_I2C,500);
 ```
 
 ---
