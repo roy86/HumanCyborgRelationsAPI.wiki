@@ -2,15 +2,21 @@
 
 The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` which contains a lot of information HCR uses to setup and store its configuration.
 
-If the file is missing from the SD, simply power up the HCR Teensy after it has been programmed and it will create one if it detects the file is missing.
+If the file is missing from the SD, insert it into a programmed HCR Teensy and power it up. It will create one if it detects the file is missing.
 
-There are several configurations needed to be added to the file to customise your setup.
+There are several configurations needed to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
 
+```
+Connection=XXXXX
+DeviceID=###
+BaudRate=###
+EnableSwitches=#
+```
 
 Variable | Description | Values
 --- | --- | ---
 Connection | Which port the teensy will use to communicate | I2C, Serial (Default), Serial1, Serial2, Serial3, Serial4
-DeviceID | Used mostly in I2C this is the Decimal Number of the ID the device is | Integer between 0 and 127
+DeviceID | Used mostly in I2C this is the **Decimal Number** of the ID the device is | Decimal Integer between 0 and 127 (e.g. 0x22 = 34)
 BaudRate | Integer of the speed of the Port or connection | e.g. 9600 for Serial or 400000 for I2C
 EnableSwitches | Integer to enable external Trigger Switches | 0 to disable (Default) or 1 to Enable
 MemStrict | - | Not Used
@@ -27,14 +33,6 @@ RingModRate | - | Not Used
 FlangerIntensity | - | Not Used
 FlangerRate | - | Not Used
 Personality | - | Not Used
-
-```
-Connection=XXXXX
-DeviceID=###
-BaudRate=###
-EnableSwitches=#
-```
-
 
 ***
 # Command Library
@@ -72,7 +70,7 @@ The **Device ID** is used for identifying the specific device on a connection BU
 
 The **Connection Port** is defining how you have connected your device to the HCR Teensy Vocaliser. If you are using I2C or Serial, you can specify which port will be setup and utilised for the HCR communications.
 
-The **Refresh Speed** is the time period in milliseconds how often HCR will idly update it's information from the Teensy Vocaliser. Lower numbers increase the refresh rate with a recommeded minimum of 125. It will also update after every command is sent to the board.
+The **Refresh Speed** is the time period in milliseconds how often HCR will idly update its information from the Teensy Vocaliser. Lower numbers increase the refresh rate with a recommended minimum of 125. It will also update after every command is sent to the board.
 
 PARAM | Port
 --- | ---
