@@ -1,8 +1,10 @@
 # Interfacing a device
 
+---Coming Soon---
+
 # HCR Commands
 
-All commands are wrapped in a container `<...>` and can either be comma seporated or containers can be chained in a single string.
+All commands are wrapped in a container `<...>` and can either be comma separated or containers can be chained in a single string.
 
 Command | Response | Description
 --- | --- | ---
@@ -24,7 +26,7 @@ CA0000C0005 | - | Play Random SD WAV File Number between 0 and 5 on Channel A
 CB0000C0099 | - | Play Random SD WAV File Number between 0 and 99 on Channel A
 --- | --- | ---
 PSV | - | Stop vocaliser immediately
-PSG | - | Stop vovaliser gracefully (will continue to play until next 'sentence' end)
+PSG | - | Stop vocaliser gracefully (will continue to play until next 'sentence' end)
 PSA | - | Stop Channel A immediately
 PSB | - | Stop Channel B immediately
 --- | --- | ---
@@ -54,10 +56,10 @@ QO | `<QO,#>` | Returns an integer of the current override state
 QM | `<QM,#>` | Returns an integer of the current muse state
 QT | `<QT,##.##>` | Returns a float of the current vocalisation play duration (0 = not playing)
 QF | `<QF,##>` | Returns an integer of how many audio WAV files detected on the SD
-QPV | `<QPV,#>` | Returns an integar of the state if the vocaliser is playing or not
+QPV | `<QPV,#>` | Returns an integer of the state if the vocaliser is playing or not
 QPA | `<QPV,##>` | Returns the SD file number currently playing on Channel A (-1 if nothing playing)
 QPB | `<QPV,##>` | Returns the SD file number currently playing on Channel B (-1 if nothing playing)
-QD | `<QD,##,...,##>` | Returns a Data Frame with all the key metrics to syncronise clients to.
+QD | `<QD,##,...,##>` | Returns a Data Frame with all the key metrics to synchronise clients to.
 
 ## Examples
 Serial Commands sent to the HCR R2 Teensy vocaliser
