@@ -5,8 +5,10 @@
 
 The Teensy 4.1 + Audio Shield Rev D are the basis for the HCR R2 Vocalizer.
 
-* Teensy 4.1 [PJRC Electronics Store](https://www.pjrc.com/store/teensy41.html)<br/>
-* Teensy Audio Shield Rev D. [PJRC Electronics Store](https://www.pjrc.com/store/teensy3_audio.html)
+Device | Manufacturer
+--- | ---
+Teensy 4.1 | [PJRC Electronics Store](https://www.pjrc.com/store/teensy41.html)<br/>
+Teensy Audio Shield Rev D. | [PJRC Electronics Store](https://www.pjrc.com/store/teensy3_audio.html)
 
 ## Interface Shield
 ## Wiring Diagram
