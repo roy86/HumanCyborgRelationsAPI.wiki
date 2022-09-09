@@ -4,7 +4,7 @@ The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` whi
 
 If the file is missing from the SD, insert it into a programmed HCR Teensy and power it up. It will create one if it detects the file is missing.
 
-There are several configurations needed to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
+There are several configurations that need to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
 
 ```
 Connection=XXXXX
