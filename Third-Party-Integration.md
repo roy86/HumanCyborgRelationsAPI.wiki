@@ -2,7 +2,7 @@
 
 ---Coming Soon---
 
-# HCR Commands
+# HCR Serial/UART/I2C Commands
 
 All commands are wrapped in a container `<...>` and can either be comma separated or containers can be chained in a single string.
 
