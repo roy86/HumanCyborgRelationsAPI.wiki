@@ -1,10 +1,39 @@
 # SD Card Configuration
 ***
 # Command Library
-### Setup
+## Structure
+The C++/Arduino Code structure is within the format below. It is important that commands are issued before the update and queries are run after as the cycle of the HCR loop is Command > Update/Execute > Respond
 
-#### HCRVocalizer
-Created the HCR Vocalizer API for your device. In this demo we call it "HCR" but use what is best fit.
+```
+// Initialize Vocalizer
+
+void setup() {
+  // Setup Vocalizer Parameters
+}
+
+void loop() {
+  // Issue Commands to Vocalizer
+  // Update Vocaliser
+  // Get Responses from Vocalizer
+}
+
+```
+## Initilise
+
+### HCRVocalizer
+HCRVocalizer is the primary class of the API for your client device.
+In this demo we call it "HCR" but use what is best fit for your code.
+
+There are a number of options to declare but the syntax is as follows:
+```
+HCRVocalizer HCR( <DEVICEID>, <CONNECTION PORT>, <REFRESH SPEED>);
+```
+
+The **Device ID** is used for identifying the specific device on a connection BUS. In I2C this is important as it will only send commands to that specific device. In Serial, it is not really required but should be used for future implementation.
+
+The **Connection Port** is defining how you have connected your device to the HCR Teensy Vocaliser. If you are using I2C or Serial, you can specify which port will be setup and utilised for the HCR communications.
+
+The **Refresh Speed** is the time period in milliseconds how often HCR will idly update it's information from the Teensy Vocaliser. Lower numbers increase the refresh rate with a recommeded minimum of 125. It will also update after every command is sent to the board.
 
 PARAM | Port
 --- | ---
@@ -14,7 +43,9 @@ CONN_SERIAL2 | Serial2
 CONN_SERIAL3 | Serial3
 CONN_SERIAL4 | Serial4
 CONN_I2C | I2C
+CONN_I2C2 | I2C2
 
+### Initilise Examples
 Serial 4 Connection with HCR as Serial Bus ID#: 40
 ```obj-c++
 HCRVocalizer HCR(40,CONN_SERIAL4);
@@ -25,14 +56,44 @@ I2C Connection with HCR as bus ID: 0x02
 HCRVocalizer HCR(0x02,CONN_I2C);
 ```
 
-#### Begin()
+---
+
+## Setup
+
+### Begin()
 Used in the setup function to create the needed connections
 ```obj-c++
 class Setup() {
     HCR.begin();
 }
 ```
+
+You can also prepare the first package of commands to be sent in the first send such as emotional state overrides, musing etc.
+
+#### Setup Examples
+```obj-c++
+class Setup() {
+    HCR.begin();
+    HCR.OverrideEmotions(1);
+    HCR.SetEmotion(HAPPY,89);
+    HCR.SetEmotion(SAD,22);
+}
+```
+
 ---
+
+## Loop
+The loop with HCR has a very specific cycle of Command > Update > Respond where commands are issued to the HCR Teensy Vocaliser, it will execute and respond with a dataframe with all the current state data. This current state data is also periodically refereshed based on your initialisation parameters.
+
+```
+void loop() {
+  // Issue Stimulation or Trigger Commands to Vocalizer
+  // Update Vocaliser
+  // Get Responses from Vocalizer
+}
+
+```
+
 ### Emotion Commands
 These commands can be run in setup or in a loop function. Commands used in the `setup()` are not sent to the HCR Board until the loop is first run.
 
