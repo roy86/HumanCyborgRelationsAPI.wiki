@@ -1,3 +1,5 @@
+![](https://github.com/roy86/HumanCyborgRelationsAPI/blob/main/img/hcr-banner.png)
+
 # SD Card Configuration
 
 The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` which contains a lot of information HCR uses to setup and store its configuration.
