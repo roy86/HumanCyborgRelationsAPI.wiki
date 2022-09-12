@@ -17,7 +17,13 @@ Teensy Audio Shield Rev D. | [PJRC Electronics Store](https://www.pjrc.com/store
 
 ## Teensy Setup
 
-Connect the Teensy 4.1 via the USB to the computer and use TeensyDuino 1.57+ to load the HCR R2 Vocalizer HEX file.
+#### Install TeensyDuino 1.57+
+[PJRC Teensyduino Install Instructions](https://www.pjrc.com/teensy/td_download.html)
+
+#### Load HCR HEX file
+Connect the Teensy 4.1 via the USB to the computer and use Teensy Loader to load the HCR R2 Vocalizer HEX file.
+
+[Teensy Loader App Instructions](https://www.pjrc.com/teensy/loader_win10.html)
 
 ![image](https://user-images.githubusercontent.com/2636340/189645150-b24c3f2f-5d53-4b6e-b295-8cacedd0d336.png)
 
