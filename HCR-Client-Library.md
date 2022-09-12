@@ -8,7 +8,7 @@ The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` whi
 
 There are several configurations that need to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
 
-```
+```obj-c++
 Connection=XXXXX
 DeviceID=###
 BaudRate=###
@@ -29,7 +29,7 @@ EnableSwitches | Integer to enable external Trigger Switches | 0 to disable (Def
 
 The C++/Arduino Code structure is within the format below. It is important that commands are issued before the update and queries are run after as the cycle of the HCR loop is Command > Update/Execute > Respond
 
-```
+```obj-c++
 // Initialize Vocalizer
 
 void setup() {
@@ -50,7 +50,7 @@ HCRVocalizer is the primary class of the API for your client device.
 In this demo we call it "HCR" but use what is best fit for your code.
 
 There are a number of options to declare but the syntax is as follows:
-```
+```obj-c++
 HCRVocalizer HCR( <DEVICEID>, <CONNECTION PORT>, <REFRESH SPEED>);
 ```
 
@@ -110,7 +110,7 @@ class Setup() {
 ## Loop
 The loop with HCR has a very specific cycle of Command > Update > Respond where commands are issued to the HCR Teensy Vocaliser, it will execute and respond with a dataframe with all the current state data. This current state data is also periodically refereshed based on your initialisation parameters.
 
-```
+```obj-c++
 void loop() {
   // Issue Stimulation or Trigger Commands to Vocalizer
   // Update Vocaliser
