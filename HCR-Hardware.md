@@ -14,15 +14,22 @@ Teensy Audio Shield Rev D. | [PJRC Electronics Store](https://www.pjrc.com/store
 ## Wiring Diagram
 ***
 # Programming
+
 ## Teensy Setup
+
+Connect the Teensy 4.1 via the USB to the computer and use TeensyDuino 1.57+ to load the HCR R2 Vocalizer HEX file.
+
+![image](https://user-images.githubusercontent.com/2636340/189645150-b24c3f2f-5d53-4b6e-b295-8cacedd0d336.png)
+
 ## Teensy SD Configuration
+
 The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` which contains a lot of information HCR uses to setup and store its configuration.
 
 If the file is missing from the SD, insert it into a programmed HCR Teensy and power it up. It will create one if it detects the file is missing.
 
 There are several configurations that need to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
 
-```
+```obj-c++
 Connection=XXXXX
 DeviceID=###
 BaudRate=###
