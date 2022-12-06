@@ -1,7 +1,10 @@
 ![](https://github.com/roy86/HumanCyborgRelationsAPI/blob/main/img/hcr-banner.png)
 
 # Please Read This First
-[https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer](https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer)
+
+[Human-Cyborg Relations R2-D2 Vocalizer](https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer)
+
+Note: This WIKI is not for the Human-Cyborg Relations R2-D2 Vocalizer. This WIKI is about the C++ API Library and how it is used to interface and control the vocaliser using a micro-controller such as Arduino or ESP 
 
 # The Hardware
 This library is to be used for controlling the Human-Cyborg Relations R2-D2 Vocaliser Teensy Port and requires a specific hardware setup to interface to.
