@@ -18,7 +18,7 @@ You will need:
 # The Software
 To setup the HCR Teensy, please follow these instructions: [https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/software-setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/software-setup)
 
-***
-# Client Library
-Configuration
-Commands
+There are examples provided in the library to learn how to interface and command the HCR Teensy Vocaliser via an external controller
+[API Examples](https://github.com/roy86/HumanCyborgRelationsAPI/tree/main/examples)
+
+**A library of commands are available in the WIKI Menu**
