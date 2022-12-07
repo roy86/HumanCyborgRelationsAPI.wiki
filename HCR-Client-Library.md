@@ -1,26 +1,10 @@
 ![](https://github.com/roy86/HumanCyborgRelationsAPI/blob/main/img/hcr-banner.png)
 
-# SD Card Configuration
+# [SD Card Setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/sd-card-setup)
 
-More Details here: [Teensy SD Configuration](https://github.com/roy86/HumanCyborgRelationsAPI/wiki/HCR-Hardware#teensy-sd-configuration)
+The SD Card in the Teensy Vocaliser has 2 text files which contains a lot of information HCR uses to setup and store its configuration.
 
-The SD Card in the Teensy Vocaliser has a text file called `PlayerPrefs.txt` which contains a lot of information HCR uses to setup and store its configuration.
-
-There are several configurations that need to be added to the file to customise your setup and will enable the right interface of your HCR Teensy Vocaliser with your preferred setup.
-
-```obj-c++
-Connection=XXXXX
-DeviceID=###
-BaudRate=###
-EnableSwitches=#
-```
-
-Variable | Description | Values
---- | --- | ---
-Connection | Which port the teensy will use to communicate | I2C, Serial (Default), Serial1, Serial2, Serial3, Serial4
-DeviceID | Used mostly in I2C this is the **Decimal Number** of the ID the device is | Decimal Integer between 0 and 127 (e.g. 0x22 = 34)
-BaudRate | Integer of the speed of the Port or connection | e.g. 9600 for Serial or 400000 for I2C
-EnableSwitches | Integer to enable external Trigger Switches | 0 to disable (Default) or 1 to Enable
+Please see [SD Card Setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/sd-card-setup) for more details as this API command library will need the correct connection configuration enabled on the Teensy Vocaliser
 
 ***
 # Command Library
@@ -49,26 +33,23 @@ void loop() {
 HCRVocalizer is the primary class of the API for your client device.
 In this demo we call it "HCR" but use what is best fit for your code.
 
-There are a number of options to declare but the syntax is as follows:
+There are a number of options to declare but the syntax is as follows for each of the possible connections supported:
 ```obj-c++
-HCRVocalizer HCR( <DEVICEID>, <CONNECTION PORT>, <REFRESH SPEED>);
+//  Connection via I2C
+HCRVocalizer HCR(0x10,Wire); // I2C (HCR I2C Address, Wire(, clock rate))
+
+// Connection via a Specic Serial Port e.g. Serial, Serial1, Serial2...
+HCRVocalizer HCR(&Serial,9600); // Serial (Stream Port, baud rate)
+
+// Connection via a Serial Port on certain pins
+HCRVocalizer HCR(16,17,9600); // Serial (RX Pin, TX Pin, baud rate)
 ```
 
-The **Device ID** is used for identifying the specific device on a connection BUS. In I2C this is important as it will only send commands to that specific device. In Serial, it is not really required but should be used for future implementation.
+The **I2C Address** is used for identifying the specific device on a connection BUS. In I2C this is important as it will only send commands to that specific device.
 
-The **Connection Port** is defining how you have connected your device to the HCR Teensy Vocaliser. If you are using I2C or Serial, you can specify which port will be setup and utilised for the HCR communications.
+The **&Port** in the serial definition is important to correctly pass the serial port to the function for setup.
 
-The **Refresh Speed** is the time period in milliseconds how often HCR will idly update its information from the Teensy Vocaliser. Lower numbers increase the refresh rate with a recommended minimum of 125. It will also update after every command is sent to the board.
-
-PARAM | Port
---- | ---
-CONN_SERIAL0 | Serial
-CONN_SERIAL1 | Serial1
-CONN_SERIAL2 | Serial2
-CONN_SERIAL3 | Serial3
-CONN_SERIAL4 | Serial4
-CONN_I2C | I2C
-CONN_I2C2 | I2C2
+The **clock/baud rate** is the speed of the port when connecting to other devices
 
 ### Initilise Examples
 Serial 4 Connection with HCR as Serial Bus ID#: 40 refreshing status every 125ms
@@ -92,18 +73,20 @@ class Setup() {
     HCR.begin();
 }
 ```
+The **begin()** has an optional parameter to declare the periodic refresh sync between controller and Teensy Vocaliser. This value is in milliseconds.
 
-You can also prepare the first package of commands to be sent in the first send such as emotional state overrides, musing etc.
+During Setup, you can also prepare the first package of commands to be sent in the first send such as emotional state overrides, musing etc.
 
 #### Setup Examples
 ```obj-c++
 class Setup() {
-    HCR.begin();
-    HCR.OverrideEmotions(1);
-    HCR.SetEmotion(HAPPY,89);
-    HCR.SetEmotion(SAD,22);
+    HCR.begin(125); // Refresh Speed (Default:125 ms)
+    HCR.OverrideEmotions(1); // Override emotions and prevent emotions normalising
+    HCR.SetEmotion(HAPPY,89); // Set Happy to 89%
+    HCR.SetEmotion(SAD,22); // Set Sadness to 22%
 }
 ```
+
 
 ---
 
@@ -120,22 +103,22 @@ void loop() {
 ```
 
 ### Emotion Commands
-These commands can be run in setup or in a loop function. Commands used in the `setup()` are not sent to the HCR Board until the loop is first run.
+These commands can be run in setup or in a loop function.
 
-#### Stimulate( {int/string}, {int} )
+#### Stimulate / Trigger
 Stimulate a response from the HCR AI with either a moderate or strong response.
+```obj-c++
+HCR.Stimulate(int emotion_category,int value);
+HCR.Trigger(int emotion_category,int value);
+```
 
-Emotion Categories to use
-Emotion | Value | String
---- | --- | ---
-HAPPY | 0 | "Happy"
-SAD | 1 | "Sad"
-MAD | 2 | "Mad"
-SCARED | 3 | "Scared"
-
-Emotion Strength Setting
+Emotion Categories and strength to use:
 Variable | Value
 --- | ---
+HAPPY | 0
+SAD | 1
+MAD | 2
+SCARED | 3
 EMOTE_MODERATE | 0
 EMOTE_STRONG | 1
 
@@ -143,7 +126,7 @@ Happy
 ```obj-c++
 HCR.Stimulate(HAPPY,EMOTE_MODERATE);
 // or
-HCR.Stimulate(HAPPY,0);
+HCR.Stimulate(0,0);
 ```
 
 Sad
@@ -166,18 +149,7 @@ Overload (Electrocution)
 HCR.Overload();
 ```
 
-#### GetEmotions()
-Returns an integer array of all the emote scores
-
-Happy | Sad | Mad | Scared
---- | --- | --- | ---
-`INT` 0-99 | `INT` 0-99 | `INT` 0-99 | `INT` 0-99
-
-```obj-c++
-HCR.GetEmotions();
-```
-
-#### GetEmotion(<int>)
+#### GetEmotion
 Returns int of the emote score for HAPPY out of `100`
 
 ```obj-c++
@@ -199,51 +171,7 @@ Returns int of the emote score for SCARED out of `100`
 HCR.GetEmotion(SCARED);
 ```
 
-#### GetDuration()
-Returns float of current emote duration
-
-```obj-c++
-HCR.GetDuration();
-```
-
-#### StopEmote()
-Stops the current Emote from playing
-
-```obj-c++
-HCR.StopEmote();
-```
-
-#### IsPlaying()
-Returns a binary integer if a vocalisation is playing
-```obj-c++
-HCR.IsPlaying();
-```
-
----
-
-### Overrides
-
-#### OverrideEmotions(<int>)
-Stops the normalisation of emotional states and allows each state to remain at its current level
-
-Enable
-```obj-c++
-HCR.OverrideEmotions(1);
-```
-
-Disable
-```obj-c++
-HCR.OverrideEmotions(0);
-```
-
-#### GetOverride()
-Returns integer if override is enabled
-
-```obj-c++
-HCR.GetOverride();
-```
-
-#### SetEmotion(<int>,<int>)
+#### SetEmotion
 Sets the specific emotion score based on the integer of `0-99`
 Reminder that without override, the scores will normalise to 0 over time
 
@@ -263,7 +191,56 @@ HCR.SetEmotion(MAD,0);
 HCR.SetEmotion(SCARED,0);
 ```
 
-#### ResetEmotions()
+#### StopEmote
+Stops the current Emote from playing
+
+```obj-c++
+HCR.StopEmote();
+```
+
+#### GetDuration
+Returns float of current emote duration
+
+```obj-c++
+HCR.GetDuration();
+```
+
+#### IsPlaying
+Returns a binary integer if a vocalisation is playing
+```obj-c++
+HCR.IsPlaying();
+```
+
+When indicating a specific WAV channel, returns a binary integer if the channel is playing
+```obj-c++
+HCR.IsPlaying(CH_A);
+```
+
+---
+
+### Overrides
+
+#### OverrideEmotions
+Stops the normalisation of emotional states and allows each state to remain at its current level
+
+Enable
+```obj-c++
+HCR.OverrideEmotions(1);
+```
+
+Disable
+```obj-c++
+HCR.OverrideEmotions(0);
+```
+
+#### GetOverride
+Returns integer if override is enabled
+
+```obj-c++
+HCR.GetOverride();
+```
+
+#### ResetEmotions
 Resets all emotional states to `0`
 
 ```obj-c++
@@ -274,7 +251,7 @@ HCR.ResetEmotions();
 
 ### Musing
 
-#### SetMuse(<int>)
+#### SetMuse
 Turn on/off random periodical mumbling audio animation
 
 Enable
@@ -287,7 +264,7 @@ Disable
 HCR.SetMuse(0);
 ```
 
-#### GetMuse()
+#### GetMuse
 Returns the binary integer state if Muse is enabled or disabled
 
 ```obj-c++
@@ -299,19 +276,20 @@ HCR.GetMuse();
 
 `Reminder all files must have a suffix of ..._<0000-9999>.WAV`
 
-#### PlayWAV(<Channel>,<File>)
+#### PlayWAV
 Play a WAV file from the SD from either A or B channel with either a name or the file number.
 
-Channel | Value | String | Description
---- | --- | --- | ---
-CH_V | 0 | "Vocalizer" | Vocalizer Channel
-CH_A | 0 | "WAV_A" | WAV Channel A
-CH_B | 0 | "WAV_B" | WAV Channel B
+Channel | Value |  Description
+--- | --- | --- 
+CH_V | 0 | Vocalizer Channel
+CH_A | 1 | WAV Channel A
+CH_B | 2 | WAV Channel B
+CH_O | 3 | Any/All Channel
 
 
 WAV Channel A with a specific file name
 ```obj-c++
-HCR.PlayWAV(CH_A,"String.WAV");
+HCR.PlayWAV(CH_A,"0000");
 ```
 
 WAV Channel B with a file number
@@ -319,7 +297,7 @@ WAV Channel B with a file number
 HCR.PlayWAV(CH_B,1);
 ```
 
-#### StopWAV(<int/string>,<int>)
+#### StopWAV
 Stops the WAV file being played and if it should be slowly faded out
 
 WAV Channel A
@@ -332,14 +310,14 @@ WAV Channel B
 HCR.StopWAV(CH_B);
 ```
 
-#### GetWAVCount()
+#### GetWAVCount
 Returns an interger of the number of compatible WAV files detected on the SD Card
 
 ```obj-c++
 HCR.GetWAVCount();
 ```
 
-#### GetPlayingWAV()
+#### GetPlayingWAV
 Returns the ID number of the WAV file playing or returns -1 if nothing is playing
 
 WAV Channel A
@@ -355,20 +333,20 @@ HCR.GetPlayingWAV(CH_B);
 ---
 ### Volume Controls
 
-#### SetVolume(<int/string>,<int>)
-`TBD` Sets the float volume from 0-1 of each available channel
+#### SetVolume
+`TBD` Sets the float volume from 0-100 of each available channel
 
 Vocalizer Channel
 ```obj-c++
-HCR.SetVolume(CH_V,9);
+HCR.SetVolume(CH_V,99);
 ```
 
 WAV Channel A
 ```obj-c++
-HCR.SetVolume(CH_A,5);
+HCR.SetVolume(CH_A,50);
 ```
 
 WAV Channel B
 ```obj-c++
-HCR.SetVolume(CH_B,5);
+HCR.SetVolume(CH_B,50);
 ```
