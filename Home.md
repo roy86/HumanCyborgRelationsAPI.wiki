@@ -69,17 +69,6 @@ The **&Port** in the serial definition is important to correctly pass the serial
 
 The **clock/baud rate** is the speed of the port when connecting to other devices
 
-### Initilise Examples
-Serial 4 Connection with HCR as Serial Bus ID#: 40 refreshing status every 125ms
-```obj-c++
-HCRVocalizer HCR(40,CONN_SERIAL4,125);
-```
-
-I2C Connection with HCR as bus ID: 0x02 refreshing status every 500ms
-```obj-c++
-HCRVocalizer HCR(0x02,CONN_I2C,500);
-```
-
 ---
 
 ## Setup
