@@ -1,12 +1,12 @@
 ![](https://github.com/roy86/HumanCyborgRelationsAPI/blob/main/img/hcr-banner.png)
 
-# Please Read This First
+# C++ API Library
 
-[Human-Cyborg Relations R2-D2 Vocalizer](https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer)
+*Please Read This First* -> [Human-Cyborg Relations R2-D2 Vocalizer](https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer)
 
 Note: This WIKI is not for the Human-Cyborg Relations R2-D2 Vocalizer. This WIKI is about the C++ API Library and how it is used to interface and control the vocaliser using a micro-controller such as Arduino or ESP 
 
-# The Hardware
+## The Hardware
 This library is to be used for controlling the Human-Cyborg Relations R2-D2 Vocaliser Teensy Port and requires a specific hardware setup to interface to.
 
 You will need:
@@ -15,10 +15,10 @@ You will need:
 3. Either a connection via Serial or I2C between the boards
 
 ***
-# The Software
+## The Software
 To setup the HCR Teensy, please follow these instructions: [https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/software-setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/software-setup)
 
-# [SD Card Setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/sd-card-setup)
+## [SD Card Setup](https://humancyborgrelations.gitbook.io/r2d2/platforms/teensy/sd-card-setup)
 
 The SD Card in the Teensy Vocaliser has 2 text files which contains a lot of information HCR uses to setup and store its configuration.
 
