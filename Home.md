@@ -3,6 +3,7 @@
 # C++ API Library
 
 *Please Read This First for R2 Vocalizer* -> [Human-Cyborg Relations R2-D2 Vocalizer](https://humancyborgrelations.gitbook.io/r2d2/overview/r2-d2-vocalizer)
+
 *Please Read This First for Astromech Vocalizer* -> [Human-Cyborg Relations Astromech Vocalizer](https://docs.humancyborgrelations.com/astromech/platforms/embedded/commands)
 
 Note: This WIKI is not for the Human-Cyborg Relations R2-D2 Vocalizer. This WIKI is about the C++ API Library and how it is used to interface and control the vocaliser using a micro-controller such as Arduino or ESP 
