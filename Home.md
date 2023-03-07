@@ -260,6 +260,22 @@ HCR.ResetEmotions();
 
 ### Musing
 
+#### Trigger Muse
+Trigger a random muse to play
+
+```obj-c++
+HCR.Muse();
+```
+
+#### Muse Timers
+Set Minimum and Maximum Gap Timer between Muses in seconds
+
+e.g. Set Muse of between 5 and 50 seconds
+```obj-c++
+HCR.Muse(5,50);
+```
+
+
 #### SetMuse
 Turn on/off random periodical mumbling audio animation
 
@@ -296,7 +312,7 @@ CH_B | 2 | WAV Channel B
 CH_O | 3 | Any/All Channel
 
 
-WAV Channel A with a specific file name
+WAV Channel A with a specific file name as a string
 ```obj-c++
 HCR.PlayWAV(CH_A,"0000");
 ```
@@ -343,7 +359,7 @@ HCR.GetPlayingWAV(CH_B);
 ### Volume Controls
 
 #### SetVolume
-`TBD` Sets the float volume from 0-100 of each available channel
+Sets the float volume from 0-100 of each available channel
 
 Vocalizer Channel
 ```obj-c++
@@ -358,4 +374,12 @@ HCR.SetVolume(CH_A,50);
 WAV Channel B
 ```obj-c++
 HCR.SetVolume(CH_B,50);
+```
+
+#### Get Volume
+Returns the volume as a float (00.00) of the channel specified
+
+Vocalizer Channel
+```obj-c++
+HCR.getVolume(CH_V);
 ```
